@@ -311,250 +311,249 @@
     }
 
     /* ============================================================
-       FRONT COVER: 8-PANEL GTA COLLAGE USING 100% REAL IN-GAME ASSETS
+       FRONT COVER: CLEAN TOP TITLE + 5-PANEL REAL IN-GAME MOSAIC
        ============================================================ */
-    .gta-grid-stage {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 15.2mm;
-      bottom: 0;
-      width: 131.5mm;
-      height: calc(187mm - 15.2mm); /* 171.8mm incl 2mm bottom bleed */
-      background: #080808;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    /* Each angled comic panel sits cleanly over the #080808 jet-black gutter backdrop */
-    .gpanel {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #141414;
-    }
-    .gpanel img {
-      position: absolute;
-      display: block;
-      user-select: none;
-    }
-
-    /* 8 Authentic GTA-Style Angled Comic Panels (with crisp ~2.2mm black gutters)
-       Trim width = 129.5mm (bleed to 131.5mm on right), Trim height = 169.8mm (bleed to 171.8mm on bottom) */
-
-    /* ROW 1: Top 3 panels (y = 2.0mm to ~55mm) */
-    /* P1: Top-Left — Blue-roofed campus building & green lawn (shot3.jpg, zero HUD!) */
-    .p1 {
-      clip-path: polygon(2.2mm 2mm, 43.2mm 2mm, 41.8mm 56.2mm, 2.2mm 59.2mm);
-    }
-    .p1 img {
-      left: -34mm;
-      top: -11mm;
-      width: 146mm;
-      height: auto;
-    }
-
-    /* P2: Top-Center — Big Pixel Protagonist in White Shirt & Red Tie (shot2.jpg, zero button text!) */
-    .p2 {
-      clip-path: polygon(45.5mm 2mm, 85.2mm 2mm, 84.5mm 52.8mm, 44.1mm 55.8mm);
-    }
-    .p2 img {
-      left: 24.5mm;
-      top: -10.5mm;
-      width: 174mm;
-      height: auto;
-      image-rendering: pixelated;
-    }
-
-    /* P3: Top-Right — Yellow College Shuttle Buses at Sunset (g13.jpg — GTA vehicle slot!) */
-    .p3 {
-      clip-path: polygon(87.5mm 2mm, 131.5mm 2mm, 131.5mm 49.5mm, 86.8mm 52.5mm);
-    }
-    .p3 img {
-      left: 26mm;
-      top: -8mm;
-      width: 158mm;
-      height: auto;
-    }
-
-    /* ROW 2: Middle 2 Tall Action Panels (y = ~54mm to ~118mm) */
-    /* P4: Mid-Left — Campus Plaza, Pond, Butterflies & Students (plaza.png, zero HUD!) */
-    .p4 {
-      clip-path: polygon(2.2mm 61.5mm, 64.2mm 57.0mm, 62.6mm 118.2mm, 2.2mm 114.8mm);
-    }
-    .p4 img {
-      left: -46mm;
-      top: 43mm;
-      width: 152mm;
-      height: auto;
-    }
-
-    /* P5: Mid-Right — Golden King Secret Boss "เอนูมา เอลิช!" (boss-blue-ult.jpg) */
-    .p5 {
-      clip-path: polygon(66.5mm 56.8mm, 131.5mm 51.8mm, 131.5mm 121.8mm, 64.9mm 118.4mm);
-    }
-    .p5 img {
-      left: -13mm;
-      top: 54.5mm;
-      width: 152mm;
-      height: auto;
-    }
-
-    /* ROW 3: Bottom 3 Panels (y = ~117mm to 171.8mm incl bottom bleed) */
-    /* P6: Bottom-Left — Red Giant Boss พญายักษ์แดง on starry night (boss-yak.png, zero dialogue!) */
-    .p6 {
-      clip-path: polygon(2.2mm 117.1mm, 43.2mm 119.4mm, 41.8mm 171.8mm, 2.2mm 171.8mm);
-    }
-    .p6 img {
-      left: -65mm;
-      top: 121mm;
-      width: 192mm;
-      height: auto;
-      image-rendering: pixelated;
-    }
-
-    /* P7: Bottom-Center — Arena Sword Duel ราชาเงา vs ผู้เล่น (arena-fight.jpg) */
-    .p7 {
-      clip-path: polygon(45.5mm 119.5mm, 87.2mm 121.8mm, 86.2mm 171.8mm, 44.1mm 171.8mm);
-    }
-    .p7 img {
-      left: 5mm;
-      top: 114mm;
-      width: 122mm;
-      height: auto;
-    }
-
-    /* P8: Bottom-Right — End-of-Week Grade B Medal & Stars (shot6.jpg) */
-    .p8 {
-      clip-path: polygon(89.5mm 122.0mm, 131.5mm 124.2mm, 131.5mm 171.8mm, 88.5mm 171.8mm);
-    }
-    .p8 img {
-      left: 38mm;
-      top: 109mm;
-      width: 142mm;
-      height: auto;
-    }
-
-    /* Subtle dark inner border framing trim edges of the black GTA grid */
-    .gta-outer-border {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 129.5mm;
-      height: 169.8mm;
-      border-right: 2.2mm solid #080808;
-      border-bottom: 2.2mm solid #080808;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    /* ============================================================
-       FRONT OVERLAYS: EXACT IN-GAME FONT CENTERPIECE LOGO & CORNER BADGES
-       ============================================================ */
-    .front-gta-layer {
+    .front-layout {
       position: relative;
-      z-index: 5;
+      z-index: 4;
       width: 129.5mm;
-      height: calc(183mm - 13.2mm);
+      height: calc(183mm - 13.2mm); /* 169.8mm exact trim below white top bar */
+      display: flex;
+      flex-direction: column;
+      background: #0a0a0a;
     }
 
-    /* Centerpiece Overlapping Logo using exact in-game font & game title colors */
-    .gta-center-logo {
-      position: absolute;
-      left: 50%;
-      top: 52.5%;
-      transform: translate(-50%, -50%);
-      width: 68mm;
+    /* 1. TOP TITLE HERO BANNER (Clean in-game sky palette with sun, clouds & pixel stars — zero ghost text!) */
+    .front-title-hero {
+      position: relative;
+      height: 44mm;
+      margin-right: -2mm; /* bleed right */
+      padding: 3.5mm 6.5mm 3mm 4.5mm;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      border-bottom: 2.2mm solid #0a0a0a;
+      background: linear-gradient(180deg, #3b89e0 0%, #74bbf5 65%, #b3defc 100%);
+    }
+    /* Crisp in-game sun, clouds & 4-point sparkles inspired by shot1.jpg */
+    .sky-sun-glow {
+      position: absolute;
+      width: 21mm;
+      height: 21mm;
+      border-radius: 50%;
+      background: #ffe359;
+      box-shadow: 0 0 0 3.2mm rgba(255, 227, 89, 0.32), 0 0 8mm rgba(255, 227, 89, 0.5);
+      top: 3mm;
+      right: 12mm;
+      z-index: 1;
       pointer-events: none;
     }
-    .gta-crest-svg {
+    .sky-cloud {
       position: absolute;
-      width: 66mm;
-      height: 40mm;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
       z-index: 1;
-      filter: drop-shadow(0 1.4mm 0 #060606) drop-shadow(0 2.6mm 4.5mm rgba(0, 0, 0, 0.8));
+      pointer-events: none;
     }
-    .gta-wordmark {
-      position: relative;
+    .sky-cloud::before, .sky-cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+    }
+    .sky-cloud.sc1 { width: 22mm; height: 6mm; top: 8mm; left: 6mm; opacity: 0.88; }
+    .sky-cloud.sc1::before { width: 9.5mm; height: 9.5mm; left: 3mm; top: -4.2mm; }
+    .sky-cloud.sc1::after { width: 7.5mm; height: 7.5mm; left: 10.5mm; top: -2.8mm; }
+    .sky-cloud.sc2 { width: 24mm; height: 6.5mm; bottom: 3mm; right: 8mm; opacity: 0.85; }
+    .sky-cloud.sc2::before { width: 10.5mm; height: 10.5mm; left: 3.5mm; top: -4.8mm; }
+    .sky-cloud.sc2::after { width: 8mm; height: 8mm; left: 12mm; top: -3mm; }
+    .sky-stars-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 2;
-      text-align: center;
+      pointer-events: none;
+    }
+    .front-title-content {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      line-height: 0.92;
-      transform: rotate(-1.5deg);
+      text-align: center;
     }
-    /* Authentic in-game title font (Noto Sans Thai Looped) + thick wood-dark outline from shot1.jpg */
-    .gta-wordmark .w1,
-    .gta-wordmark .w2 {
+    .front-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.8mm;
+    }
+    .front-brand-row img.game-icon {
+      width: 13.5mm;
+      height: 13.5mm;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0.8mm 0 rgba(56, 29, 8, 0.7));
+      flex-shrink: 0;
+    }
+    /* Exact in-game title font & styling from shot1.jpg */
+    .front-title-main {
+      margin: 0;
       font-family: var(--font-game);
       font-weight: 800;
+      font-size: 24pt;
+      line-height: 1.02;
       color: #ffffff;
       letter-spacing: -0.4px;
-      -webkit-text-stroke: 0.68mm #381d08;
+      -webkit-text-stroke: 0.65mm #381d08;
       paint-order: stroke fill;
       text-shadow:
-        0.8mm 0.8mm 0 #381d08,
-        -0.8mm 0.8mm 0 #381d08,
-        0.8mm -0.8mm 0 #381d08,
-        -0.8mm -0.8mm 0 #381d08,
-        0 1.25mm 0 #1f0e03,
-        1.15mm 0 0 #381d08,
-        -1.15mm 0 0 #381d08,
-        0 -0.85mm 0 #381d08,
-        0 2.1mm 3.4mm rgba(0, 0, 0, 0.8);
+        0.75mm 0.75mm 0 #381d08,
+        -0.75mm 0.75mm 0 #381d08,
+        0.75mm -0.75mm 0 #381d08,
+        -0.75mm -0.75mm 0 #381d08,
+        0 1.3mm 0 #241104;
+      white-space: nowrap;
     }
-    .gta-wordmark .w1 { font-size: 22.5pt; }
-    .gta-wordmark .w2 { font-size: 23.5pt; margin-top: -0.5mm; }
-
     /* Exact in-game gold Thai subtitle from shot1.jpg */
-    .gta-thai-sub {
-      position: relative;
-      z-index: 3;
-      margin-top: 1.4mm;
+    .front-title-thai {
+      margin-top: 1.6mm;
       font-family: var(--font-game);
       font-weight: 800;
-      font-size: 7.8pt;
+      font-size: 10.2pt;
+      line-height: 1.15;
       color: #ffd447;
-      white-space: nowrap;
-      -webkit-text-stroke: 0.4mm #381d08;
+      -webkit-text-stroke: 0.45mm #381d08;
       paint-order: stroke fill;
       text-shadow:
-        0.42mm 0.42mm 0 #381d08,
-        -0.42mm 0.42mm 0 #381d08,
-        0.42mm -0.42mm 0 #381d08,
-        -0.42mm -0.42mm 0 #381d08,
-        0 0.85mm 0 #1c0c02,
-        0 1.5mm 2.6mm rgba(0, 0, 0, 0.85);
+        0.45mm 0.45mm 0 #381d08,
+        -0.45mm 0.45mm 0 #381d08,
+        0.45mm -0.45mm 0 #381d08,
+        -0.45mm -0.45mm 0 #381d08,
+        0 0.85mm 0 #241104;
+      white-space: nowrap;
+    }
+    .front-college-pill {
+      margin-top: 2mm;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.6mm;
+      background: rgba(34, 18, 6, 0.8);
+      border: 0.4mm solid rgba(255, 212, 71, 0.85);
+      border-radius: 999px;
+      padding: 0.55mm 3mm;
+      font-family: var(--font-game);
+      font-weight: 600;
+      font-size: 5.8pt;
+      color: #fff6dc;
+      white-space: nowrap;
+      box-shadow: 0 0.5mm 1.5mm rgba(0, 0, 0, 0.28);
     }
 
-    /* Bottom-Left ESRB-style Rating Badge */
-    .gta-rating-corner {
+    /* 2. SLEEK 5-PANEL BLACK-BORDERED COMIC MOSAIC (Natural 16:9 / 4:3 Framing!) */
+    .front-mosaic {
+      flex: 1;
+      background: #0a0a0a;
+      padding: 0 2.2mm 2.2mm 2.2mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+    .mosaic-row {
+      display: grid;
+      gap: 2.2mm;
+      min-height: 0;
+    }
+    .mosaic-row.r1 {
+      grid-template-columns: 1fr;
+      flex: 1.25;
+    }
+    .mosaic-row.r2 {
+      grid-template-columns: 1fr 1fr;
+      flex: 1.05;
+    }
+    .mosaic-row.r3 {
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+    }
+    .mpanel {
+      position: relative;
+      overflow: hidden;
+      background: #141414;
+      border-radius: 1mm;
+    }
+    .mpanel img {
       position: absolute;
-      left: 3.6mm;
-      bottom: 3.6mm;
-      z-index: 5;
+      display: block;
+    }
+
+    /* Surgical, 100% HUD-free framing for all 5 real in-game panels */
+    /* Panel 1 (Top Wide Panorama): shot3.jpg — Blue-roofed college building + green lawn + tree + students */
+    .mp-campus img {
+      left: -52mm;
+      top: -27mm;
+      width: 230mm;
+      height: auto;
+    }
+    /* Panel 2 (Mid-Left): arena-fight.jpg — ราชาเงา vs ผู้เล่น sword fight */
+    .mp-arena img {
+      left: -17mm;
+      top: -4mm;
+      width: 112mm;
+      height: auto;
+    }
+    /* Panel 3 (Mid-Right): boss-blue-ult.jpg — Golden King Boss + "เอนูมา เอลิช!" + red spiral */
+    .mp-boss img {
+      left: -24mm;
+      top: -1.5mm;
+      width: 92mm;
+      height: auto;
+    }
+    /* Panel 4 (Bottom-Left): g13.jpg — Yellow College Shuttle Buses at golden sunset */
+    .mp-bus img {
+      left: -28mm;
+      top: -12mm;
+      width: 120mm;
+      height: auto;
+    }
+    /* Panel 5 (Bottom-Right): shot6.jpg — Grade B Medal, stars & celebrating student (zero right box!) */
+    .mp-grade img {
+      left: -1mm;
+      top: -8.5mm;
+      width: 102mm;
+      height: auto;
+    }
+
+    /* 3. SLEEK DARK CONSOLE FOOTER BAR (Safely clear of bottom-right clip recess) */
+    .front-bottom-bar {
+      height: 16.8mm;
+      margin: 0 -2mm -2mm 0;
+      padding: 0 5.5mm 2mm 3.5mm;
+      background: linear-gradient(180deg, #16100b 0%, #0b0806 100%);
+      border-top: 0.65mm solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5mm;
+    }
+    .gta-rating-corner {
       display: flex;
       align-items: stretch;
       background: #ffffff;
-      border: 0.6mm solid #0a0a0a;
-      border-radius: 1.2mm;
+      border: 0.5mm solid #0a0a0a;
+      border-radius: 1.1mm;
       overflow: hidden;
-      box-shadow: 0 0.8mm 2.2mm rgba(0, 0, 0, 0.8);
+      flex-shrink: 0;
     }
     .rating-letter {
       background: #0a0a0a;
       color: var(--gold);
       font-family: var(--font-game);
       font-weight: 900;
-      font-size: 10.5pt;
+      font-size: 10pt;
       padding: 0.6mm 2mm;
       display: flex;
       align-items: center;
@@ -562,50 +561,63 @@
       line-height: 1;
     }
     .rating-desc {
-      padding: 0.6mm 1.6mm;
+      padding: 0.55mm 1.5mm;
       font-family: var(--font-game);
-      font-size: 4.8pt;
+      font-size: 4.7pt;
       line-height: 1.2;
       color: #111;
       font-weight: 700;
     }
     .rating-desc b {
       display: block;
-      font-size: 5.6pt;
+      font-size: 5.5pt;
       color: var(--maroon);
     }
-
-    /* Bottom-Right Rockstar-Style Golden Square College Badge */
+    .front-edition-txt {
+      flex: 1;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .front-edition-txt b {
+      display: block;
+      font-family: var(--font-game);
+      font-weight: 800;
+      font-size: 7pt;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+    .front-edition-txt span {
+      font-family: var(--font-game);
+      font-size: 5.4pt;
+      color: #e8dcc6;
+      font-weight: 500;
+    }
     .gta-studio-badge {
-      position: absolute;
-      right: 3.8mm;
-      bottom: 3.6mm;
-      z-index: 5;
-      width: 14.5mm;
-      height: 14.5mm;
+      width: 11.5mm;
+      height: 11.5mm;
       background: linear-gradient(180deg, #ffe055 0%, #f5a61c 100%);
-      border: 0.75mm solid #0a0a0a;
-      border-radius: 2.2mm;
-      box-shadow: inset 0 0 0 0.35mm rgba(255, 255, 255, 0.6), 0 1mm 2.5mm rgba(0, 0, 0, 0.8);
+      border: 0.55mm solid #0a0a0a;
+      border-radius: 1.8mm;
+      box-shadow: inset 0 0 0 0.3mm rgba(255, 255, 255, 0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0.8mm;
+      padding: 0.5mm;
+      flex-shrink: 0;
     }
     .gta-studio-badge img {
-      width: 9.2mm;
-      height: 9.2mm;
+      width: 7.4mm;
+      height: 7.4mm;
       object-fit: contain;
-      filter: drop-shadow(0 0.25mm 0 rgba(0, 0, 0, 0.35));
     }
     .gta-studio-badge span {
       font-family: var(--font-game);
       font-weight: 800;
-      font-size: 4.7pt;
+      font-size: 4pt;
       color: #111;
       line-height: 1;
-      margin-top: 0.4mm;
+      margin-top: 0.25mm;
     }
 
     /* ============================================================
@@ -1149,7 +1161,7 @@
             <div class="bf-icon">🏆</div>
             <div>
               <h3>สะสมฉากจบ 11 แบบ</h3>
-              <p>วัดผลปลายสัปดาห์ เกรด S ถึง F ทุกการกระทำมีผลต่อฉากจบ</p>
+              <p>วัดผลคะแนนปลายสัปดาห์ เกรด S–F ทุกการกระทำมีผล</p>
             </div>
           </div>
         </div>
@@ -1253,7 +1265,7 @@
 
     <!-- ==========================================================
          RIGHT PANEL: FRONT COVER (ปกหน้า — 129.5mm x 183mm)
-         100% REAL IN-GAME SCREENSHOTS in GTA Comic-Panel Collage Layout
+         Top Title + 5-Panel Black-Bordered Mosaic (100% Real In-Game Assets)
          ========================================================== -->
     <section class="panel-front">
       <div class="top-bar">
@@ -1265,56 +1277,73 @@
         <span class="front-ver-chip">Demo 1.0.4 · ฟรี</span>
       </div>
 
-      <!-- 8 Real In-Game Screenshots in Angled Jet-Black GTA Comic Grid -->
-      <div class="gta-grid-stage">
-        <div class="gpanel p1"><img src="images/shot3.jpg" alt="อาคารเรียนและสนามวิทยาลัย"></div>
-        <div class="gpanel p2"><img src="images/shot2.jpg" alt="ตัวละครนักศึกษา ปวส."></div>
-        <div class="gpanel p3"><img src="images/g13.jpg" alt="รถรับส่งนักศึกษา"></div>
-        <div class="gpanel p4"><img src="images/plaza.png" alt="ลานกิจกรรมและบ่อน้ำวิทยาลัย"></div>
-        <div class="gpanel p5"><img src="images/boss-blue-ult.jpg" alt="บอสลับราชาทองคำ"></div>
-        <div class="gpanel p6"><img src="images/boss-yak.png" alt="บอสพญายักษ์แดง"></div>
-        <div class="gpanel p7"><img src="images/arena-fight.jpg" alt="ดวลบอสราชาเงาในสนามต่อสู้"></div>
-        <div class="gpanel p8"><img src="images/shot6.jpg" alt="สรุปเกรดปลายสัปดาห์"></div>
-        <div class="gta-outer-border"></div>
-      </div>
-
-      <div class="front-gta-layer">
-        <!-- Centerpiece Overlapping Logo in Authentic In-Game Font & Colors -->
-        <div class="gta-center-logo">
-          <svg class="gta-crest-svg" viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="gameSkyGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#1d5ba6"/>
-                <stop offset="52%" stop-color="#4798e6"/>
-                <stop offset="100%" stop-color="#ffd447"/>
-              </linearGradient>
-              <linearGradient id="gameWood" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#8b1b1b"/>
-                <stop offset="100%" stop-color="#4e260c"/>
-              </linearGradient>
-            </defs>
-            <!-- Angled Backing Crest in CollegeLifeSim Brand Palette -->
-            <polygon points="24,10 248,4 234,142 10,148" fill="url(#gameWood)" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter"/>
-            <polygon points="16,18 240,12 226,134 22,140" fill="url(#gameSkyGold)" stroke="#381d08" stroke-width="4" stroke-linejoin="miter"/>
-            <polygon points="150,14 198,13 162,136 114,137" fill="rgba(255,255,255,0.18)"/>
+      <div class="front-layout">
+        <!-- 1. TOP TITLE BANNER (Cleanly at top — zero overlap with panels!) -->
+        <div class="front-title-hero">
+          <div class="sky-sun-glow"></div>
+          <div class="sky-cloud sc1"></div>
+          <div class="sky-cloud sc2"></div>
+          <svg class="sky-stars-svg" viewBox="0 0 132 44" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#fff6a8" opacity="0.9">
+              <path d="M18 28 L19 31 L22 32 L19 33 L18 36 L17 33 L14 32 L17 31 Z"/>
+              <path d="M11 19 L11.7 21 L13.7 21.7 L11.7 22.4 L11 24.4 L10.3 22.4 L8.3 21.7 L10.3 21 Z"/>
+              <path d="M104 26 L104.8 28.5 L107.3 29.3 L104.8 30.1 L104 32.6 L103.2 30.1 L100.7 29.3 L103.2 28.5 Z"/>
+              <path d="M35 6 L35.6 8 L37.6 8.6 L35.6 9.2 L35 11.2 L34.4 9.2 L32.4 8.6 L34.4 8 Z"/>
+              <path d="M122 14 L122.6 15.8 L124.4 16.4 L122.6 17 L122 18.8 L121.4 17 L119.6 16.4 L121.4 15.8 Z"/>
+            </g>
           </svg>
-          <div class="gta-wordmark">
-            <span class="w1">College</span>
-            <span class="w2">LifeSim</span>
+          <div class="front-title-content">
+            <div class="front-brand-row">
+              <img class="game-icon" src="images/logo.png" alt="โลโก้เกม CollegeLifeSim">
+              <h1 class="front-title-main">CollegeLifeSim</h1>
+            </div>
+            <div class="front-title-thai">การจำลองการใช้ชีวิตในวิทยาลัย</div>
+            <div class="front-college-pill">วิทยาลัยเทคโนโลยีหลวงปู่สรวงวัดไพรพัฒนา · ปวส. สบค.11</div>
           </div>
-          <div class="gta-thai-sub">การจำลองการใช้ชีวิตในวิทยาลัย</div>
         </div>
 
-        <!-- Bottom-Left Rating Badge -->
-        <div class="gta-rating-corner">
-          <div class="rating-letter">E</div>
-          <div class="rating-desc"><b>ทุกวัย</b>เกมจำลองชีวิต<br>และการศึกษา</div>
+        <!-- 2. BALANCED 5-PANEL BLACK-BORDERED COMIC MOSAIC (100% Real In-Game Scenes) -->
+        <div class="front-mosaic">
+          <!-- Row 1: Wide Campus Panorama -->
+          <div class="mosaic-row r1">
+            <div class="mpanel mp-campus">
+              <img src="images/shot3.jpg" alt="อาคารเรียนและสนามวิทยาลัย">
+            </div>
+          </div>
+          <!-- Row 2: Two Epic Boss Battles -->
+          <div class="mosaic-row r2">
+            <div class="mpanel mp-arena">
+              <img src="images/arena-fight.jpg" alt="ดวลบอสราชาเงาในสนามต่อสู้">
+            </div>
+            <div class="mpanel mp-boss">
+              <img src="images/boss-blue-ult.jpg" alt="บอสลับราชาทองคำท่าไม้ตาย">
+            </div>
+          </div>
+          <!-- Row 3: Shuttle Bus & Grade S-F Finale -->
+          <div class="mosaic-row r3">
+            <div class="mpanel mp-bus">
+              <img src="images/g13.jpg" alt="รถรับส่งนักศึกษา">
+            </div>
+            <div class="mpanel mp-grade">
+              <img src="images/shot6.jpg" alt="สรุปเกรดปลายสัปดาห์">
+            </div>
+          </div>
         </div>
 
-        <!-- Bottom-Right Rockstar-Style Golden College Seal Badge -->
-        <div class="gta-studio-badge">
-          <img src="images/college-seal.png" alt="ตราวิทยาลัยเทคโนโลยีหลวงปู่สรวงวัดไพรพัฒนา">
-          <span>สบค.11</span>
+        <!-- 3. SLEEK DARK CONSOLE FOOTER BAR -->
+        <div class="front-bottom-bar">
+          <div class="gta-rating-corner">
+            <div class="rating-letter">E</div>
+            <div class="rating-desc"><b>ทุกวัย</b>เกมจำลองชีวิต<br>และการศึกษา</div>
+          </div>
+          <div class="front-edition-txt">
+            <b>OFFICIAL DISC EDITION</b>
+            <span>เล่นออฟไลน์ได้ 100% · Godot 4.6 · ปีการศึกษา 2569</span>
+          </div>
+          <div class="gta-studio-badge">
+            <img src="images/college-seal.png" alt="ตราวิทยาลัย">
+            <span>สบค.11</span>
+          </div>
         </div>
       </div>
     </section>
