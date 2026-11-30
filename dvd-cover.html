@@ -235,19 +235,25 @@
       position: relative;
       overflow: hidden;
       padding: 2mm 2mm 2mm 0;
-      background: linear-gradient(180deg,
-        var(--maroon-dark) 0mm,
-        var(--maroon-dark) 15.5mm,
-        var(--sky-top) 15.5mm,
-        var(--sky-mid) 52mm,
-        var(--sky-low) 84mm,
-        var(--grass) 84mm,
-        #498d2d 160mm,
-        var(--dirt-dark) 160mm
-      );
+      background: #080808;
     }
 
-    /* Subtle grass pixel/dot texture on Front & Back */
+    /* Full-bleed GTA Comic-Panel Collage Background for Front Cover */
+    .front-gta-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 15mm;
+      bottom: 0;
+      width: 100%;
+      height: calc(187mm - 15mm);
+      object-fit: cover;
+      object-position: center center;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Subtle grass pixel/dot texture on Back */
     .grass-tex {
       position: absolute;
       left: 0;
@@ -261,7 +267,6 @@
       background-position: 0 0, 2.2mm 2.2mm;
       border-top: 1.5mm solid var(--grass-hi);
     }
-    .panel-front .grass-tex { top: 83.5mm; bottom: 26.5mm; }
     .panel-back .grass-tex { top: 55.5mm; bottom: 24.5mm; }
 
     /* Dirt border line */
@@ -274,47 +279,12 @@
       border-top: 0.45mm solid var(--wood-deep);
       z-index: 1;
     }
-    .panel-front .dirt-edge { top: 159.5mm; }
     .panel-back .dirt-edge { top: 161.5mm; }
 
-    /* Decorative Sun & Clouds (Front) */
-    .front-sun {
-      position: absolute;
-      width: 24mm;
-      height: 24mm;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff8bf 0%, #ffd859 72%);
-      box-shadow: 0 0 0 3mm rgba(255, 226, 122, 0.28), 0 0 10mm rgba(255, 212, 71, 0.55);
-      top: 18mm;
-      right: 12mm;
-      z-index: 1;
-    }
-    .cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 10mm;
-      z-index: 1;
-    }
-    .cloud::before, .cloud::after {
-      content: "";
-      position: absolute;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-    }
-    .cloud.f1 { width: 22mm; height: 6mm; top: 24mm; left: 7mm; opacity: 0.85; }
-    .cloud.f1::before { width: 10mm; height: 10mm; left: 3mm; top: -4.5mm; }
-    .cloud.f1::after { width: 7.5mm; height: 7.5mm; left: 10.5mm; top: -2.8mm; }
-
-    .cloud.f2 { width: 25mm; height: 6.5mm; top: 61mm; right: 9mm; opacity: 0.72; }
-    .cloud.f2::before { width: 11mm; height: 11mm; left: 4mm; top: -5mm; }
-    .cloud.f2::after { width: 8.5mm; height: 8.5mm; left: 12mm; top: -3mm; }
-
-    .cloud.f3 { width: 18mm; height: 5mm; top: 66mm; left: 10mm; opacity: 0.65; }
-    .cloud.f3::before { width: 8mm; height: 8mm; left: 2.5mm; top: -3.6mm; }
-    .cloud.f3::after { width: 6.5mm; height: 6.5mm; left: 8.5mm; top: -2.4mm; }
-
     /* ============================================================
-       SHARED TOP PLATFORM HEADER BAR (PC DVD-ROM Game Box Look)
+       TOP PLATFORM HEADER BAR
+       Front & Spine: Clean crisp white console/PC bar (like PS5/GTA ref)
+       Back: Deep maroon/gold matching Back Cover palette
        ============================================================ */
     .top-bar {
       position: relative;
@@ -328,39 +298,63 @@
       justify-content: space-between;
       padding: 0 5.5mm;
     }
-    /* Extend top-bar background into 2mm top & outer bleed seamlessly */
+    /* Front Cover: Sleek White PS5/PC Console Header Bar */
     .panel-front .top-bar {
       margin: -2mm -2mm 0 0;
-      padding: 2mm 9.5mm 0 5.5mm; /* extra right safe margin for booklet clip recess! */
-      height: 15.5mm;
+      padding: 2mm 7.5mm 0 5.5mm;
+      height: 15.2mm;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
+      border-bottom: 1.3mm solid #0b0b0b;
+      box-shadow: 0 0.7mm 0 rgba(255, 212, 71, 0.9);
     }
     .panel-back .top-bar {
       margin: -2mm 0 0 -2mm;
       padding: 2mm 5.5mm 0 7.5mm;
-      height: 15.5mm;
+      height: 15.2mm;
     }
 
-    .platform-badge {
+    .front-console-brand {
       display: inline-flex;
       align-items: center;
-      gap: 1.6mm;
-      background: #1a110a;
-      color: #fff;
-      border: 0.45mm solid var(--gold);
-      border-radius: 1.5mm;
-      padding: 0.8mm 2.4mm;
+      gap: 2.2mm;
+    }
+    .front-console-brand img {
+      width: 7.4mm;
+      height: 7.4mm;
+      object-fit: contain;
+      image-rendering: pixelated;
+      border-radius: 1.2mm;
+    }
+    .front-console-brand .pc-text {
       font-family: "Kanit", sans-serif;
       font-weight: 800;
-      font-size: 7.5pt;
-      letter-spacing: 0.3px;
+      font-size: 11.5pt;
+      color: #0e0e10;
+      letter-spacing: 0.8px;
+      line-height: 1;
     }
-    .platform-badge .dvd-tag {
-      background: var(--gold);
-      color: var(--ink);
-      padding: 0.1mm 1.4mm;
-      border-radius: 0.8mm;
+    .front-console-brand .pc-sub {
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      font-size: 6.4pt;
+      color: #555;
+      letter-spacing: 0.4px;
+      border-left: 0.4mm solid #ccc;
+      padding-left: 2mm;
+      line-height: 1.1;
+    }
+    .front-ver-chip {
+      font-family: "Kanit", sans-serif;
+      font-weight: 800;
       font-size: 6.8pt;
+      background: #111111;
+      color: var(--gold);
+      border-radius: 1.2mm;
+      padding: 0.8mm 2.4mm;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
     }
+
     .top-pill {
       font-family: "Mitr", sans-serif;
       font-size: 7pt;
@@ -375,328 +369,162 @@
     }
 
     /* ============================================================
-       FRONT COVER (129.5mm x 183mm trim)
-       Safe inset from outer right edge to clear booklet clip holes
+       FRONT COVER (129.5mm x 183mm trim) — ICONIC GTA COLLAGE STYLE
        ============================================================ */
-    .front-inner {
+    .front-gta-layer {
       position: relative;
       z-index: 4;
-      height: calc(183mm - 13.5mm);
-      padding: 3.2mm 8.5mm 3mm 6mm; /* right 8.5mm clears outer clip edge */
+      width: 129.5mm;
+      height: calc(183mm - 13.2mm);
+    }
+
+    /* Centerpiece Overlapping GTA Logo Emblem (Dead center over panel seams) */
+    .gta-center-logo {
+      position: absolute;
+      left: 49.5%;
+      top: 52.5%;
+      transform: translate(-50%, -50%);
+      width: 66mm;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* College Emblem + Game Icon Header */
-    .front-emblem-row {
-      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2.6mm;
-      background: rgba(16, 48, 92, 0.34);
-      border: 0.45mm solid rgba(255, 248, 228, 0.55);
-      border-radius: 3mm;
-      padding: 1.4mm 3mm;
+      pointer-events: none;
     }
-    .front-emblem-row img.seal {
-      width: 11.5mm;
-      height: 11.5mm;
-      object-fit: contain;
-      filter: drop-shadow(0 0.6mm 0 rgba(30, 14, 4, 0.5));
-    }
-    .front-emblem-row img.glogo {
-      width: 11mm;
-      height: 11mm;
-      object-fit: contain;
-      image-rendering: pixelated;
-      filter: drop-shadow(0 0.6mm 0 rgba(30, 14, 4, 0.5));
-    }
-    .front-college-txt {
-      text-align: left;
-      line-height: 1.2;
-    }
-    .front-college-txt b {
-      display: block;
-      font-family: "Kanit", sans-serif;
-      font-weight: 700;
-      font-size: 7.4pt;
-      color: #fff;
-      text-shadow: 0 0.35mm 0 var(--wood-deep);
-    }
-    .front-college-txt span {
-      display: block;
-      font-family: "Mitr", sans-serif;
-      font-size: 6.2pt;
-      color: var(--gold-hi);
-      font-weight: 500;
-    }
-
-    /* Main Title Block */
-    .front-title-block {
-      text-align: center;
-      margin-top: 0.5mm;
-    }
-    .front-game-title {
-      font-family: "Kanit", sans-serif;
-      font-weight: 800;
-      font-size: 27pt;
-      line-height: 0.96;
-      margin: 0;
-      color: #ffffff;
-      letter-spacing: -0.3px;
-      text-shadow:
-        0.7mm 0.7mm 0 var(--wood-deep),
-        -0.7mm 0.7mm 0 var(--wood-deep),
-        0.7mm -0.7mm 0 var(--wood-deep),
-        -0.7mm -0.7mm 0 var(--wood-deep),
-        0 1.4mm 0 var(--wood-deep);
-    }
-    .front-thai-sub {
-      display: inline-block;
-      margin-top: 1.4mm;
-      font-family: "Kanit", sans-serif;
-      font-weight: 700;
-      font-size: 9.8pt;
-      color: var(--gold);
-      text-shadow:
-        0.45mm 0.45mm 0 var(--wood-deep),
-        -0.45mm 0.45mm 0 var(--wood-deep),
-        0.45mm -0.45mm 0 var(--wood-deep),
-        -0.45mm -0.45mm 0 var(--wood-deep),
-        0 0.85mm 0 var(--wood-deep);
-      white-space: nowrap;
-    }
-
-    /* Hero Showcase Frame */
-    .front-hero-stage {
-      position: relative;
-      margin-top: 1.5mm;
-    }
-    .hero-frame {
-      background: linear-gradient(180deg, var(--wood-hi) 0%, var(--wood) 100%);
-      border: 0.95mm solid var(--wood-deep);
-      border-radius: 3.5mm;
-      padding: 2.2mm;
-      box-shadow: inset 0 0 0 0.55mm var(--gold), 0 1.6mm 0 #261405;
-      position: relative;
-    }
-    .hero-main-img {
-      position: relative;
-      border-radius: 2mm;
-      overflow: hidden;
-      border: 0.6mm solid var(--wood-deep);
-      height: 55.5mm;
-      background: #234d1d;
-    }
-    .hero-main-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      display: block;
-    }
-    .hero-caption-chip {
+    /* Vibrant Sunset-Gold-Crimson Custom Angled Crest behind stacked letters */
+    .gta-crest-svg {
       position: absolute;
-      left: 2mm;
-      bottom: 2mm;
-      background: rgba(43, 22, 6, 0.9);
-      color: var(--gold-hi);
-      border: 0.4mm solid var(--gold);
-      border-radius: 1.5mm;
-      padding: 0.7mm 2.5mm;
-      font-family: "Mitr", sans-serif;
-      font-size: 6.7pt;
-      font-weight: 500;
+      width: 62mm;
+      height: 50mm;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -53%);
+      z-index: 1;
+      filter: drop-shadow(0 1.4mm 0 #050505) drop-shadow(0 2.5mm 4mm rgba(0, 0, 0, 0.72));
     }
-
-    /* Secondary Mini Previews Strip inside Hero Frame */
-    .hero-sub-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2mm;
-      margin-top: 2mm;
-      padding-right: 17mm; /* room for foreground hero student sprite! */
-    }
-    .hero-mini {
+    .gta-wordmark {
       position: relative;
-      height: 19.5mm;
-      border-radius: 1.6mm;
-      overflow: hidden;
-      border: 0.55mm solid var(--wood-deep);
-      background: #1c1006;
-    }
-    .hero-mini img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-    .hero-mini span {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(transparent, rgba(24, 10, 2, 0.94) 38%);
-      color: #fff;
-      font-size: 5.7pt;
-      font-weight: 500;
-      padding: 2mm 1.5mm 0.7mm;
+      z-index: 2;
       text-align: center;
-    }
-
-    /* Foreground Pixel-Art Protagonist */
-    .hero-student-sprite {
-      position: absolute;
-      right: 1.5mm;
-      bottom: 1.8mm;
-      width: 16.5mm;
-      height: auto;
-      image-rendering: pixelated;
-      filter: drop-shadow(0 0.8mm 0 rgba(35, 16, 4, 0.75)) drop-shadow(0 0 1.2mm rgba(255, 248, 228, 0.7));
-      z-index: 6;
-    }
-
-    /* Feature Chips Row */
-    .front-chips {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.4mm;
-      margin-top: 2.2mm;
-    }
-    .fchip {
-      background: var(--cream);
-      border: 0.55mm solid var(--wood-deep);
-      border-radius: 2mm;
-      padding: 1.1mm 0.8mm;
-      text-align: center;
-      box-shadow: 0 0.6mm 0 #261405;
-    }
-    .fchip b {
-      display: block;
-      font-family: "Kanit", sans-serif;
-      font-weight: 800;
-      font-size: 7.4pt;
-      color: var(--maroon);
-      line-height: 1.1;
-    }
-    .fchip span {
-      display: block;
-      font-family: "Mitr", sans-serif;
-      font-size: 5.5pt;
-      color: var(--ink-soft);
-      line-height: 1.15;
-    }
-
-    /* Tagline Ribbon */
-    .front-tagline-card {
-      background: linear-gradient(180deg, #fffdf5 0%, var(--cream-2) 100%);
-      border: 0.65mm solid var(--wood-deep);
-      border-radius: 2.5mm;
-      padding: 1.7mm 2.8mm;
-      text-align: center;
-      box-shadow: inset 0 0 0 0.4mm var(--gold), 0 0.7mm 0 #261405;
-    }
-    .front-tagline-card b {
-      display: block;
-      font-family: "Kanit", sans-serif;
-      font-weight: 700;
-      font-size: 8.2pt;
-      color: var(--maroon);
-      line-height: 1.2;
-    }
-    .front-tagline-card span {
-      display: block;
-      font-family: "Mitr", sans-serif;
-      font-size: 6.3pt;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    /* Front Bottom Dark-Soil Footer (Safely inset from bottom-right 23mm clip recess) */
-    .front-footer {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 3mm;
-      padding-top: 1.5mm;
-      padding-right: 17mm; /* Keeps bottom-right booklet clip pocket 100% clear! */
+      line-height: 0.82;
+      transform: rotate(-2deg);
     }
-    .rating-box {
+    .gta-wordmark .w1,
+    .gta-wordmark .w2,
+    .gta-wordmark .w3 {
+      font-family: "Kanit", sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -0.6px;
+      -webkit-text-stroke: 0.65mm #090909;
+      paint-order: stroke fill;
+      text-shadow:
+        0.9mm 0.9mm 0 #090909,
+        -0.9mm 0.9mm 0 #090909,
+        0.9mm -0.9mm 0 #090909,
+        -0.9mm -0.9mm 0 #090909,
+        0 1.3mm 0 #090909,
+        1.3mm 0 0 #090909,
+        -1.3mm 0 0 #090909,
+        0 -1.0mm 0 #090909,
+        0 2.2mm 3.5mm rgba(0, 0, 0, 0.75);
+    }
+    .gta-wordmark .w1 { font-size: 25.5pt; }
+    .gta-wordmark .w2 { font-size: 29pt; margin-top: -0.5mm; }
+    .gta-wordmark .w3 { font-size: 31pt; margin-top: -0.8mm; color: #fff8dc; }
+
+    .gta-thai-ribbon {
+      position: relative;
+      z-index: 3;
+      margin-top: 2mm;
+      background: #0a0a0a;
+      color: var(--gold);
+      border: 0.55mm solid #ffffff;
+      border-radius: 1.4mm;
+      padding: 0.8mm 3.6mm;
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      font-size: 7.8pt;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      box-shadow: 0 1mm 0 #000, 0 2mm 3.5mm rgba(0, 0, 0, 0.65);
+    }
+
+    /* Bottom-Left ESRB-style Rating Badge */
+    .gta-rating-corner {
+      position: absolute;
+      left: 3.5mm;
+      bottom: 3.5mm;
+      z-index: 5;
       display: flex;
       align-items: stretch;
-      background: #fff;
-      border: 0.55mm solid #111;
+      background: #ffffff;
+      border: 0.6mm solid #0a0a0a;
       border-radius: 1.2mm;
       overflow: hidden;
-      flex-shrink: 0;
+      box-shadow: 0 0.8mm 2.2mm rgba(0, 0, 0, 0.75);
     }
     .rating-letter {
-      background: #111;
+      background: #0a0a0a;
       color: var(--gold);
       font-family: "Kanit", sans-serif;
       font-weight: 800;
-      font-size: 11pt;
-      padding: 0.8mm 2.2mm;
+      font-size: 10.5pt;
+      padding: 0.6mm 2mm;
       display: flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
     }
     .rating-desc {
-      padding: 0.7mm 1.8mm;
+      padding: 0.6mm 1.6mm;
       font-family: "Sarabun", sans-serif;
-      font-size: 5.2pt;
-      line-height: 1.2;
+      font-size: 4.9pt;
+      line-height: 1.18;
       color: #111;
       font-weight: 700;
     }
     .rating-desc b {
       display: block;
-      font-size: 6pt;
+      font-size: 5.8pt;
       color: var(--maroon);
     }
-    .edition-center {
-      flex: 1;
-      text-align: left;
-      color: var(--cream);
-      line-height: 1.22;
+
+    /* Bottom-Right Iconic Rockstar-Style Golden Square College Badge */
+    .gta-studio-badge {
+      position: absolute;
+      right: 3.8mm;
+      bottom: 3.5mm;
+      z-index: 5;
+      width: 14.5mm;
+      height: 14.5mm;
+      background: linear-gradient(180deg, #ffe055 0%, #f5a61c 100%);
+      border: 0.75mm solid #0a0a0a;
+      border-radius: 2.2mm;
+      box-shadow: inset 0 0 0 0.35mm rgba(255, 255, 255, 0.6), 0 1mm 2.5mm rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8mm;
     }
-    .edition-center b {
-      display: block;
+    .gta-studio-badge img {
+      width: 9.2mm;
+      height: 9.2mm;
+      object-fit: contain;
+      filter: drop-shadow(0 0.25mm 0 rgba(0, 0, 0, 0.35));
+    }
+    .gta-studio-badge span {
       font-family: "Kanit", sans-serif;
       font-weight: 800;
-      font-size: 7.4pt;
-      color: var(--gold);
-      letter-spacing: 0.3px;
-    }
-    .edition-center span {
-      font-family: "Sarabun", sans-serif;
-      font-size: 6pt;
-      color: #f3e3c3;
-    }
-    .engine-badge {
-      background: rgba(255, 248, 228, 0.14);
-      border: 0.4mm solid rgba(255, 212, 71, 0.65);
-      border-radius: 1.5mm;
-      padding: 1mm 2mm;
-      text-align: center;
-      color: var(--cream);
-      line-height: 1.15;
-      flex-shrink: 0;
-    }
-    .engine-badge b {
-      display: block;
-      font-family: "Kanit", sans-serif;
-      font-weight: 700;
-      font-size: 6.4pt;
-      color: var(--gold-hi);
-    }
-    .engine-badge span {
-      font-family: "Sarabun", sans-serif;
-      font-size: 5.4pt;
-      color: #fff;
+      font-size: 4.8pt;
+      color: #111;
+      line-height: 1;
+      margin-top: 0.4mm;
     }
 
     /* ============================================================
@@ -704,22 +532,22 @@
        ============================================================ */
     .spine-top-bar {
       width: 100%;
-      height: 15.5mm;
+      height: 15.2mm;
       margin-top: -2mm;
       padding-top: 2mm;
-      background: linear-gradient(180deg, #8b1b1b 0%, #5b0f0f 70%, #3d0808 100%);
-      border-bottom: 0.9mm solid var(--gold);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
+      border-bottom: 1.3mm solid #0b0b0b;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: #111;
       font-family: "Kanit", sans-serif;
       font-weight: 800;
       line-height: 1.05;
     }
-    .spine-top-bar span { font-size: 6pt; color: var(--gold); letter-spacing: 0.5px; }
-    .spine-top-bar b { font-size: 6.8pt; letter-spacing: 0.4px; }
+    .spine-top-bar span { font-size: 5.8pt; color: var(--maroon); letter-spacing: 0.5px; }
+    .spine-top-bar b { font-size: 6.8pt; color: #0e0e10; letter-spacing: 0.4px; }
 
     .spine-icon {
       width: 9.2mm;
@@ -1361,88 +1189,61 @@
 
     <!-- ==========================================================
          RIGHT PANEL: FRONT COVER (ปกหน้า — 129.5mm x 183mm)
+         Iconic GTA Comic-Panel Collage Box Art Style
          ========================================================== -->
     <section class="panel-front">
-      <div class="front-sun"></div>
-      <div class="cloud f1"></div>
-      <div class="cloud f2"></div>
-      <div class="cloud f3"></div>
-      <div class="grass-tex"></div>
-      <div class="dirt-edge"></div>
-
       <div class="top-bar">
-        <div class="platform-badge">
-          <span class="dvd-tag">DVD-ROM</span>
-          <span>WINDOWS PC &amp; ANDROID</span>
+        <div class="front-console-brand">
+          <img src="images/logo.png" alt="โลโก้เกม">
+          <span class="pc-text">PC DVD</span>
+          <span class="pc-sub">WINDOWS<br>&amp; ANDROID</span>
         </div>
-        <span class="top-pill">Demo 1.0.4 · ฟรี</span>
+        <span class="front-ver-chip">Demo 1.0.4 · ฟรี</span>
       </div>
 
-      <div class="front-inner">
-        <!-- 1. College Seal + Game Logo Emblem -->
-        <div class="front-emblem-row">
-          <img class="seal" src="images/college-seal.png" alt="ตราวิทยาลัยเทคโนโลยีหลวงปู่สรวงวัดไพรพัฒนา">
-          <img class="glogo" src="images/logo.png" alt="โลโก้ CollegeLifeSim">
-          <div class="front-college-txt">
-            <b>วิทยาลัยเทคโนโลยีหลวงปู่สรวงวัดไพรพัฒนา</b>
-            <span>โครงงาน ปวส. สาขาเทคโนโลยีธุรกิจดิจิทัล · ห้อง สบค.11</span>
+      <img class="front-gta-bg" src="images/dvd-gta-cover.jpg" alt="ภาพปกสไตล์คอลลาจเกม CollegeLifeSim">
+
+      <div class="front-gta-layer">
+        <!-- Centerpiece Overlapping GTA-Style Logo -->
+        <div class="gta-center-logo">
+          <svg class="gta-crest-svg" viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gtaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff2e7e"/>
+                <stop offset="48%" stop-color="#ff7a18"/>
+                <stop offset="100%" stop-color="#ffd447"/>
+              </linearGradient>
+              <linearGradient id="gtaGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e56c5"/>
+                <stop offset="100%" stop-color="#7c2ae8"/>
+              </linearGradient>
+            </defs>
+            <!-- Back accent angled speed-slash -->
+            <polygon points="34,12 204,6 186,154 16,162" fill="url(#gtaGrad2)" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="miter"/>
+            <!-- Main glowing sunset-gold angled shield crest -->
+            <polygon points="22,22 194,16 178,146 28,154" fill="url(#gtaGrad)" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="miter"/>
+            <polygon points="22,22 194,16 178,146 28,154" fill="none" stroke="#080808" stroke-width="2.2" stroke-linejoin="miter"/>
+            <!-- Subtle diagonal highlight gloss -->
+            <polygon points="122,18 164,17 132,149 90,151" fill="rgba(255,255,255,0.16)"/>
+          </svg>
+          <div class="gta-wordmark">
+            <span class="w1">COLLEGE</span>
+            <span class="w2">LIFE</span>
+            <span class="w3">SIM</span>
           </div>
+          <div class="gta-thai-ribbon">เกมจำลองชีวิตในวิทยาลัยฯ</div>
         </div>
 
-        <!-- 2. Iconic Game Title -->
-        <div class="front-title-block">
-          <h1 class="front-game-title">CollegeLifeSim</h1>
-          <div class="front-thai-sub">เกมเรื่องจำลองการใช้ชีวิตในวิทยาลัยฯ</div>
+        <!-- Bottom-Left Rating Badge -->
+        <div class="gta-rating-corner">
+          <div class="rating-letter">E</div>
+          <div class="rating-desc"><b>ทุกวัย</b>เกมจำลองชีวิต<br>และการศึกษา</div>
         </div>
 
-        <!-- 3. Hero Gameplay Showcase + Foreground Pixel Character -->
-        <div class="front-hero-stage">
-          <div class="hero-frame">
-            <div class="hero-main-img">
-              <img src="images/shot3.jpg" alt="สำรวจแผนที่วิทยาลัยแบบ 2D">
-              <span class="hero-caption-chip">🏫 เดินสำรวจวิทยาลัยแบบ Isometric 2D ที่คุ้นตา</span>
-            </div>
-            <div class="hero-sub-row">
-              <div class="hero-mini">
-                <img src="images/shot1.jpg" alt="หน้าเมนูหลัก">
-                <span>🎮 เมนูหลัก &amp; สร้างตัวละคร</span>
-              </div>
-              <div class="hero-mini">
-                <img src="images/shot6.jpg" alt="สรุปเกรด S ถึง F">
-                <span>🏆 ลุ้นเกรดปลายสัปดาห์ S–F</span>
-              </div>
-            </div>
-            <img class="hero-student-sprite" src="images/student.png" alt="ตัวละครนักศึกษา ปวส.">
-          </div>
-
-          <div class="front-chips">
-            <div class="fchip"><b>5 วันเต็ม</b><span>จันทร์–ศุกร์</span></div>
-            <div class="fchip"><b>7 มินิเกม</b><span>ครบทุกวิชา</span></div>
-            <div class="fchip"><b>บอสลับ</b><span>ท่าไม้ตายเท่</span></div>
-            <div class="fchip"><b>11 ฉากจบ</b><span>เกรด S ถึง F</span></div>
-          </div>
-        </div>
-
-        <!-- 4. Punchy Tagline Banner -->
-        <div class="front-tagline-card">
-          <b>✨ สวมบทเด็ก ปวส. ใช้ชีวิตจริงในรั้ววิทยาลัย!</b>
-          <span>เข้าเรียน · เล่นมินิเกม · กินข้าว · ลุยบอสลับ · สะสมฉากจบ</span>
-        </div>
-
-        <!-- 5. Official Game Box Footer (Safe from bottom-outer clip recess) -->
-        <div class="front-footer">
-          <div class="rating-box">
-            <div class="rating-letter">E</div>
-            <div class="rating-desc"><b>ทุกวัย</b>เกมจำลองชีวิต<br>และการศึกษา</div>
-          </div>
-          <div class="edition-center">
-            <b>OFFICIAL DISC EDITION</b>
-            <span>เล่นออฟไลน์ได้ 100% · PC &amp; Mobile</span>
-          </div>
-          <div class="engine-badge">
-            <b>Godot 4.6</b>
-            <span>ปีการศึกษา 2569</span>
-          </div>
+        <!-- Bottom-Right Rockstar-Style Golden College Seal Badge -->
+        <div class="gta-studio-badge">
+          <img src="images/college-seal.png" alt="ตราวิทยาลัยเทคโนโลยีหลวงปู่สรวงวัดไพรพัฒนา">
+          <span>สบค.11</span>
         </div>
       </div>
     </section>
