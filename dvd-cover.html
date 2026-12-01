@@ -240,14 +240,14 @@
       justify-content: space-between;
       padding: 0 5.5mm;
     }
-    /* Front Cover: Sleek White Console Header Bar */
+    /* Front Cover: Unified Deep Maroon & Gold Header Bar matching Spine & Back */
     .panel-front .top-bar {
       margin: -2mm -2mm 0 0;
       padding: 2mm 7.5mm 0 5.2mm;
       height: 15.2mm;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
-      border-bottom: 1.4mm solid #090909;
-      box-shadow: none;
+      background: linear-gradient(180deg, #8b1b1b 0%, #5b0f0f 70%, #3d0808 100%);
+      border-bottom: 0.9mm solid var(--gold);
+      box-shadow: 0 0.8mm 0 var(--wood-deep);
     }
     .panel-back .top-bar {
       margin: -2mm 0 0 -2mm;
@@ -266,34 +266,38 @@
       object-fit: contain;
       image-rendering: pixelated;
       border-radius: 1.2mm;
+      filter: drop-shadow(0 0.4mm 0 rgba(0, 0, 0, 0.45));
     }
     .front-console-brand .pc-text {
       font-family: var(--font-game);
       font-weight: 900;
       font-size: 11.2pt;
-      color: #0e0e10;
+      color: #ffffff;
       letter-spacing: 0.6px;
       line-height: 1;
+      text-shadow: 0 0.45mm 0 var(--wood-deep);
     }
     .front-console-brand .pc-sub {
       font-family: var(--font-game);
       font-weight: 700;
       font-size: 5.8pt;
-      color: #555;
+      color: var(--gold-hi);
       letter-spacing: 0.3px;
-      border-left: 0.4mm solid #ccc;
+      border-left: 0.4mm solid rgba(255, 212, 71, 0.55);
       padding-left: 2mm;
       line-height: 1.15;
     }
     .front-ver-chip {
       font-family: var(--font-game);
-      font-weight: 800;
-      font-size: 6.4pt;
-      background: #111111;
-      color: var(--gold);
-      border-radius: 1.2mm;
-      padding: 0.8mm 2.4mm;
-      letter-spacing: 0.2px;
+      font-weight: 700;
+      font-size: 6.6pt;
+      background: var(--gold);
+      color: var(--ink);
+      border: 0.45mm solid var(--wood-deep);
+      border-radius: 999px;
+      padding: 0.5mm 2.8mm;
+      box-shadow: 0 0.5mm 0 var(--wood-deep);
+      letter-spacing: 0.1px;
       white-space: nowrap;
     }
 
@@ -356,10 +360,10 @@
       pointer-events: none;
     }
 
-    /* 1. UPPER-SKY CENTERED HERO TITLE (Airy, iconic Switch/Stardew style) */
+    /* 1. UPPER-SKY CENTERED HERO TITLE (Large, bold, iconic Switch/Stardew style) */
     .scene-title-block {
       position: absolute;
-      top: 10.5mm;
+      top: 8.5mm;
       left: 0;
       width: 129.5mm; /* centered within exact trim width! */
       z-index: 6;
@@ -367,16 +371,16 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 0 6mm;
+      padding: 0 4.5mm;
     }
     .scene-emblem-wrap {
       position: relative;
-      margin-bottom: 2.8mm;
+      margin-bottom: 2.4mm;
     }
     .scene-emblem-wrap::before {
       content: "";
       position: absolute;
-      inset: -3mm;
+      inset: -3.2mm;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 248, 200, 0.65) 0%, rgba(255, 248, 200, 0) 70%);
       z-index: 0;
@@ -384,66 +388,66 @@
     .scene-emblem-wrap img {
       position: relative;
       z-index: 1;
-      width: 21mm;
-      height: 21mm;
+      width: 22.5mm;
+      height: 22.5mm;
       object-fit: contain;
       image-rendering: pixelated;
       filter: drop-shadow(0 1.2mm 0 rgba(56, 29, 8, 0.65)) drop-shadow(0 2.5mm 4mm rgba(20, 50, 95, 0.35));
     }
-    /* Exact in-game font & white + dark-brown outline style from shot1.jpg */
+    /* Exact in-game font & white + dark-brown outline style from shot1.jpg — BOLD & LARGE! */
     .scene-main-title {
       margin: 0;
       font-family: var(--font-game);
       font-weight: 800;
-      font-size: 27pt;
-      line-height: 1.0;
+      font-size: 32.5pt;
+      line-height: 0.98;
       color: #ffffff;
-      letter-spacing: -0.5px;
-      -webkit-text-stroke: 0.72mm #3b1e08;
+      letter-spacing: -0.6px;
+      -webkit-text-stroke: 0.85mm #3b1e08;
       paint-order: stroke fill;
       text-shadow:
-        0.85mm 0.85mm 0 #3b1e08,
-        -0.85mm 0.85mm 0 #3b1e08,
-        0.85mm -0.85mm 0 #3b1e08,
-        -0.85mm -0.85mm 0 #3b1e08,
-        0 1.55mm 0 #241003,
-        0 2.8mm 5mm rgba(18, 48, 92, 0.38);
+        1.0mm 1.0mm 0 #3b1e08,
+        -1.0mm 1.0mm 0 #3b1e08,
+        1.0mm -1.0mm 0 #3b1e08,
+        -1.0mm -1.0mm 0 #3b1e08,
+        0 1.85mm 0 #241003,
+        0 3.2mm 5.5mm rgba(18, 48, 92, 0.42);
       white-space: nowrap;
     }
     /* Exact in-game gold Thai subtitle from shot1.jpg */
     .scene-thai-sub {
-      margin-top: 2mm;
+      margin-top: 2.2mm;
       font-family: var(--font-game);
       font-weight: 800;
-      font-size: 10.6pt;
+      font-size: 12.2pt;
       line-height: 1.15;
       color: #ffd447;
-      -webkit-text-stroke: 0.48mm #3b1e08;
+      -webkit-text-stroke: 0.55mm #3b1e08;
       paint-order: stroke fill;
       text-shadow:
-        0.48mm 0.48mm 0 #3b1e08,
-        -0.48mm 0.48mm 0 #3b1e08,
-        0.48mm -0.48mm 0 #3b1e08,
-        -0.48mm -0.48mm 0 #3b1e08,
-        0 0.95mm 0 #241003,
-        0 1.8mm 3.5mm rgba(18, 48, 92, 0.35);
+        0.55mm 0.55mm 0 #3b1e08,
+        -0.55mm 0.55mm 0 #3b1e08,
+        0.55mm -0.55mm 0 #3b1e08,
+        -0.55mm -0.55mm 0 #3b1e08,
+        0 1.1mm 0 #241003,
+        0 2.0mm 3.8mm rgba(18, 48, 92, 0.38);
       white-space: nowrap;
     }
     .scene-college-tag {
-      margin-top: 2.6mm;
+      margin-top: 2.8mm;
       display: inline-flex;
       align-items: center;
       gap: 1.6mm;
-      background: rgba(34, 18, 6, 0.74);
-      border: 0.4mm solid rgba(255, 224, 102, 0.88);
+      background: rgba(34, 18, 6, 0.78);
+      border: 0.45mm solid rgba(255, 224, 102, 0.9);
       border-radius: 999px;
-      padding: 0.7mm 3.6mm;
+      padding: 0.75mm 3.8mm;
       font-family: var(--font-game);
       font-weight: 600;
-      font-size: 6pt;
+      font-size: 6.4pt;
       color: #fff8e4;
       white-space: nowrap;
-      box-shadow: 0 0.8mm 2.2mm rgba(18, 42, 78, 0.3);
+      box-shadow: 0 0.8mm 2.2mm rgba(18, 42, 78, 0.32);
     }
 
     /* 2. REAL PIXEL STUDENTS WALKING ON THE CAMPUS WALKWAY */
@@ -565,19 +569,20 @@
       height: 15.2mm;
       margin-top: -2mm;
       padding-top: 2mm;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
-      border-bottom: 1.4mm solid #090909;
+      background: linear-gradient(180deg, #8b1b1b 0%, #5b0f0f 70%, #3d0808 100%);
+      border-bottom: 0.9mm solid var(--gold);
+      box-shadow: 0 0.8mm 0 var(--wood-deep);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #111;
+      color: #fff;
       font-family: var(--font-game);
       font-weight: 900;
       line-height: 1.05;
     }
-    .spine-top-bar span { font-size: 5.6pt; color: var(--maroon); letter-spacing: 0.5px; }
-    .spine-top-bar b { font-size: 6.6pt; color: #0e0e10; letter-spacing: 0.4px; }
+    .spine-top-bar span { font-size: 5.8pt; color: var(--gold); letter-spacing: 0.5px; }
+    .spine-top-bar b { font-size: 6.8pt; color: #ffffff; letter-spacing: 0.4px; }
 
     .spine-icon {
       width: 9.2mm;
